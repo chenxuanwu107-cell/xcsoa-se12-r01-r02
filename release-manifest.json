@@ -37,13 +37,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 8143,
-      "sha256": "f9b15c427979548003587fc735fab99318baf34bdd5687a53a71aeb1de932993"
+      "bytes": 7415,
+      "sha256": "5849d0da9beb4a1f94045410d0c3c5a41a7c1e4362320fe3e63f8974c5aea45c"
     },
     {
       "path": "README.zh-CN.md",
-      "bytes": 7017,
-      "sha256": "8e782b36f9c9428f24a5071745cc1bf7afd09da089b7b4963ad5cf88cf69ee9d"
+      "bytes": 7061,
+      "sha256": "52821763a5c097b1c27319022b04d5975a6d270434b6420524aca286cf5a6c99"
     },
     {
       "path": "ROADMAP.md",

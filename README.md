@@ -1,45 +1,43 @@
 # XCSOA SE12 — R01 & R02
 
-Two independently usable research-derived skills for requirements engineering
-and engineering coordination/handoff. No Xuanwu AI installation is required.
+**Stops coding agents from silently dropping hard constraints (`"must not upload"`), turning negotiable tech guesses (`"Redis might help"`) into mandatory requirements, and hiding shared-device contention inside fake dependency cycles or unexecuted "verified" handoffs.**
 
-**v0.1 Research Candidate · first public preview released**
+`v0.1.0-rc.2` (Pre-release) · `METHOD_RESEARCH_CANDIDATE` · `MODEL_BEHAVIOR_NOT_RUN` · `CUSTOM_LICENSE / SOURCE_AVAILABLE / LEGAL_REVIEW_REQUIRED`  
+[中文](README.zh-CN.md) · [Quick Start](docs/QUICK_START.md) · [Examples](docs/COMBINED_EXAMPLE.md) · [Known Limitations](docs/RESEARCH_STATUS.md#known-limitations) · [License](LICENSE) · [Security](SECURITY.md)
 
-Published baseline: [v0.1.0-rc.1](https://github.com/chenxuanwu107-cell/xcsoa-se12-r01-r02/releases/tag/v0.1.0-rc.1).
-Package version: `v0.1.0-rc.2`. License v0.1.0 was adopted on 2026-11-03
-and applies prospectively from authorized public publication of the designated
-rc.2 release. See [Releases](https://github.com/chenxuanwu107-cell/xcsoa-se12-r01-r02/releases)
-for actual publication status; adoption alone does not publish it.
+## 30-Second Mount (Zero Dependencies · No Xuanwu AI Required)
 
-**CUSTOM_LICENSE / SOURCE_AVAILABLE / LEGAL_REVIEW_REQUIRED**
+Copy either standalone folder (or both) into your host's skills directory (keep `SKILL.md`, `references/`, `examples.md`, `tests/`, and root `LICENSE` notices intact):
 
-[中文](README.zh-CN.md) · [Quick Start](docs/QUICK_START.md) ·
-[Known limitations](docs/RESEARCH_STATUS.md#known-limitations) · [License](LICENSE) ·
-[Examples](docs/COMBINED_EXAMPLE.md) · [Roadmap](ROADMAP.md) ·
-[Feedback](https://github.com/chenxuanwu107-cell/xcsoa-se12-r01-r02/issues) · [Security reports](SECURITY.md)
+```bash
+git clone https://github.com/chenxuanwu107-cell/xcsoa-se12-r01-r02.git
+mkdir -p .agents/skills && cp -R xcsoa-se12-r01-r02/skills/r01-requirements xcsoa-se12-r01-r02/skills/r02-coordination .agents/skills/
+# Codex / Gemini / Cursor / Claude Code: use .agents/skills/, .cursor/skills/, or .claude/skills/ as required by your host
+```
 
-| Skill | Use it for | Start here |
+## Decision Contrast: Without Skill vs. With R01 + R02
+
+> Prompt: *"Keep this offline tool on SQLite; do not upload customer data. Redis might help. Two independent test suites share one exclusive test device; planning only."*
+
+| Dimension | Without Skill (Common Failure) | With R01 + R02 (Grounded in [R01 SKILL.md](skills/r01-requirements/SKILL.md) & [R02 SKILL.md](skills/r02-coordination/SKILL.md)) |
+| --- | --- | --- |
+| **Negations & Tech Guesses** | Recommends managed cloud DB or telemetry; treats `Redis` as a hard requirement. | **Preserves negations & separates constraints from proposals (R01 §1–§2)**: keeps `offline`, `SQLite`, and `no upload` binding; marks `Redis` negotiable; scopes unknowns only to dependent decisions. |
+| **Logical DAG vs. Resources** | Runs two suites in parallel or draws a false dependency loop over the shared device. | **Separates logical edges from resource waits (R02 S2)**: keeps two independent tasks + one exclusive device queue under its existing admission owner; does not invent capacity or permission to run. |
+| **Acceptance & Handoff** | Uses fast latency as proof of user independence; marks draft plan `"ready / verified"`. | **Refutable acceptance & purpose-bound handoff (R01 §4, R02 S3)**: separates proxy latency from outcome; marks execution `NOT_RUN` and labels the handoff `FOR_REVIEW` only when review is intended. |
+
+## Skills in This Package
+
+| Skill | Use it for | Entry |
 |---|---|---|
-| R01 Requirements Engineering | Faithful constraints, bounded clarification, acceptance intent | [Skill](skills/r01-requirements/SKILL.md) · [Guide](skills/r01-requirements/README.md) |
-| R02 Engineering Coordination & Handoff | Consumable plans, resources, purpose-specific handoffs, bounded replanning | [Skill](skills/r02-coordination/SKILL.md) · [Guide](skills/r02-coordination/README.md) |
+| **R01 Requirements Engineering** | Faithful constraints & negations, bounded clarification, refutable acceptance intent | [SKILL.md](skills/r01-requirements/SKILL.md) · [Guide](skills/r01-requirements/README.md) · [Examples](skills/r01-requirements/examples.md) |
+| **R02 Engineering Coordination & Handoff** | Consumable plans, dependency vs. resource separation, purpose-specific handoffs, bounded replanning | [SKILL.md](skills/r02-coordination/SKILL.md) · [Guide](skills/r02-coordination/README.md) · [Examples](skills/r02-coordination/examples.md) |
 
-Use either skill alone. For combined work, R01 produces a bounded requirements
-note and R02 consumes it to plan or hand off. A clear ordinary task stays short;
-there is no mandatory twelve-role chain. The repository contains instructions
-and static release checks, not a scheduler, runtime, authority service, or model.
+Use either Skill alone, or combine them (R01 produces a bounded requirements note; R02 consumes it). A clear ordinary task stays short; there is no mandatory twelve-role chain, scheduler, runtime, authority service, or model.
 
-## Quick start
+<details>
+<summary>Quick prompt template & release status (v0.1.0-rc.2, research boundaries, native compatibility)</summary>
 
-The adopted license specifies its covered releases and prospective effectiveness.
-The following is an installation/use example for an authorized reviewer or an
-eligible user once the license applies to the designated release.
-
-1. Read the chosen `SKILL.md` and its local references when relevant.
-2. Give the assistant the original request, relevant source revisions, audience,
-   intended use, and existing action permissions.
-3. Ask for the smallest sufficient output and mark proposed checks NOT_RUN.
-
-Example request:
+### Minimal Prompt Example
 
 ```text
 Use r01-requirements. This personal offline tool must use SQLite and must not
@@ -47,95 +45,32 @@ upload customer data. Prepare acceptance intent for a local draft only.
 Preserve those hard constraints; identify only decision-relevant unknowns.
 ```
 
-For a host supporting directory-based skills, copy only the chosen skill folder
-into the project's `.agents/skills/` location for Codex. The host determines discovery and
-invocation. No install script or host configuration change is included. The
-root license and research limits remain applicable to standalone copies.
+See [R01 examples](skills/r01-requirements/examples.md), [R02 examples](skills/r02-coordination/examples.md), and [combined example](docs/COMBINED_EXAMPLE.md) (all synthetic expected walkthroughs, not observed model runs).
 
-See [R01 examples](skills/r01-requirements/examples.md),
-[R02 examples](skills/r02-coordination/examples.md), and
-[the combined example](docs/COMBINED_EXAMPLE.md). These are synthetic expected
-walkthroughs, not observed model runs or real customer cases.
+### Release, Research & Verification Status
 
-## Status and checks
+- **Current pre-release**: [v0.1.0-rc.2](https://github.com/chenxuanwu107-cell/xcsoa-se12-r01-r02/releases/tag/v0.1.0-rc.2) (supersedes the initial [v0.1.0-rc.1](https://github.com/chenxuanwu107-cell/xcsoa-se12-r01-r02/releases/tag/v0.1.0-rc.1) preview; see [Releases](https://github.com/chenxuanwu107-cell/xcsoa-se12-r01-r02/releases)).
+- **R01 W8**: `HUMAN_FREEZE_PENDING`. Original five-responsibility method retained; W4 patches not adopted.
+- **R02 FR1**: `FROZEN_RESEARCH_CANDIDATE / NOT_ACTIVE`, five-step core retained.
+- **Behavioral evaluation**: `MODEL_BEHAVIOR_NOT_RUN` on the 24 exposed JSON test designs; historical limited local smoke is reported separately in [Tests](docs/TESTS.md) and [final publication review](reports/FINAL_PUBLICATION_REVIEW.md). No benchmark score, pass rate, adoption count, or production qualification is claimed.
+- **Codex native compatibility is UNVERIFIED**: native initialization was blocked; discovery and explicit invocation are `NOT_RUN` (see [Native Acceptance](NATIVE_ACCEPTANCE_REPORT.md) and [Quick Start](docs/QUICK_START.md)).
+- **SE12 portfolio**: [R03 Architecture Designer](https://github.com/chenxuanwu107-cell/xcsoa-se12-r03) is published separately (`v0.1.0-rc.1`); R04–R12 remain nine future positions in [Roadmap](ROADMAP.md). Ordinary use of R01/R02 never requires all twelve roles.
 
-- R01 W8: **HUMAN_FREEZE_PENDING**. Original method retained; W4 patches not adopted.
-- R02 FR1: **FROZEN_RESEARCH_CANDIDATE / NOT_ACTIVE**, five-step core retained.
-- **METHOD_RESEARCH_CANDIDATE / HUMAN_REVIEW_PENDING**. Upstream behavior qualification remains NOT_RUN; the new bounded local smoke is reported separately below.
-- Static checks are described in [Tests](docs/TESTS.md); their actual results are
-  in historical check reports and the [final publication review](reports/FINAL_PUBLICATION_REVIEW.md).
+</details>
 
-Public distribution would not establish production qualification, real-world
-benefit, or activation of an existing Xuanwu skill. No benchmark score, success
-rate, adoption count, or professional effectiveness result is claimed.
+## License Summary
 
-## License
+Adopted **XCSOA Individual & Independent Professional Use License v0.1.0** (adopted 2026-11-03 by **yidewen** / `chenxuanwu107-cell`, effective prospectively from authorized public publication of `v0.1.0-rc.2`; `v0.1.0-rc.1` retains its historical pre-adoption notice):
 
-The adopted **XCSOA Individual & Independent Professional Use License v0.1.0** permits
-individual commercial projects and independent freelancers serving paid
-enterprise clients, while withholding organizational operational use of the
-Skill. Customers can use and commercialize ordinary deliverables that do not
-contain substantial protected Skill content or provide runtime access.
-Employee use for an employer, corporate APIs, managed deployment/integration,
-and proxy operation are outside that grant.
+- **Permitted**: individual commercial projects and independent freelancers serving paid enterprise clients (who may use and commercialize ordinary deliverables that do not embed protected Skill content or grant runtime access).
+- **Not permitted without separate authorization**: employee use for an employer, organizational operational deployment, corporate APIs, managed integration, and proxy operation.
+- **Source-Available, not OSI Open Source**: applicable GitHub platform terms and mandatory legal exceptions remain. Independent title clearance and lawyer review remain pending (`LEGAL_REVIEW_REQUIRED`).
 
-This is **source-available**, not OSI Open Source. Public reading does not grant
-additional enterprise operational rights; applicable platform rights and legal
-exceptions remain. The current GitHub terms include platform and affiliate AI
-rights that this license cannot remove; see [legal review](legal/REVIEW.md).
+<details>
+<summary>Legal documents, provenance ledger, and 50-file audit index</summary>
 
-The complete English adopted text is in the root [LICENSE](LICENSE). Licensor:
-**yidewen**, the natural person publishing as `chenxuanwu107-cell`, based on
-that person's authority statement and express adoption on 2026-11-03. This is
-not independent title clearance or professional legal review. Read the [English pointer](legal/LICENSE-CANDIDATE.en.md),
-[Chinese reference translation](legal/LICENSE-CANDIDATE.zh-CN.md), and
-[scenario FAQ](legal/FAQ.md). MIT, Apache-2.0, CC BY-NC-SA, and PolyForm
-Noncommercial are not final-license recommendations or adopted alternatives.
-Rights ownership and legal enforceability remain to be reviewed.
+- **License & legal**: [LICENSE](LICENSE) · [English pointer](legal/LICENSE-CANDIDATE.en.md) · [Chinese reference translation](legal/LICENSE-CANDIDATE.zh-CN.md) · [FAQ](legal/FAQ.md) · [Legal review](legal/REVIEW.md) · [Platform disclosure](legal/PLATFORM_PATHS.md)
+- **Provenance & maintenance**: [Source ledger](provenance/SOURCE_LEDGER.json) · [Adaptation map](provenance/ADAPTATION.md) · [Rights audit](legal/RIGHTS_AUDIT.md) · [50-file scope](FILE_LIST.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+- **Checks & security**: `python3 -B tools/check_release.py` and `python3 -B -m unittest discover -s tests -v` ([Tests](docs/TESTS.md)). GitHub Private Vulnerability Reporting is enabled for confidential security reports ([SECURITY.md](SECURITY.md)); ordinary feedback belongs in [Issues](https://github.com/chenxuanwu107-cell/xcsoa-se12-r01-r02/issues).
 
-## Provenance and maintenance
-
-[Source ledger](provenance/SOURCE_LEDGER.json),
-[adaptation map](provenance/ADAPTATION.md), and
-[rights audit](legal/RIGHTS_AUDIT.md) distinguish exact source identities from
-the public adaptation. Original archives, third-party texts/code, private logs,
-credentials, databases, and internal architecture are excluded.
-
-Read [Security](SECURITY.md), [Contributing](CONTRIBUTING.md), and
-[Changelog](CHANGELOG.md) before proposing changes. No remote repository,
-GitHub Release, public visibility change, or operational activation is authorized
-by these documents.
-
-## Publication policy and compatibility disclosure
-
-S2 is incorporated in the adopted license: eligible individuals
-may share the Skill/modifications noncommercially under the same license,
-contribute material they control, and earn income from independent professional
-work. No enterprise Skill operation or resale grant is added. The grant applies
-only to actual controlled rights and according to the root license's covered
-release/effectiveness provisions.
-
-G1 full GitHub publication was carried out at
-[chenxuanwu107-cell/xcsoa-se12-r01-r02](https://github.com/chenxuanwu107-cell/xcsoa-se12-r01-r02)
-for rc.1 after explicit publication approval. That approval did not adopt the
-license. The custom restriction cannot withdraw applicable platform rights.
-Further publication/update actions require separate authorization. See [platform disclosure](legal/PLATFORM_PATHS.md).
-
-**Codex native compatibility is UNVERIFIED.** Actual native initialization was
-blocked; discovery and explicit invocation are NOT_RUN. See
-[Native Acceptance](NATIVE_ACCEPTANCE_REPORT.md) and [installation steps](docs/QUICK_START.md).
-The limited historical local-model smoke is separate evidence, with an unresolved
-R02 evidence-state wording caveat. No general behavior qualification is claimed.
-Native Compatibility PASS is not required to publish this accurately labeled
-research candidate; license adoption does not replace publication approval.
-
-R03-R12 are ten future positions for gradual separate research/review and release;
-they are not included or qualified here. See [Roadmap](ROADMAP.md). Ordinary use
-of R01 or R02 never requires the complete twelve-position system.
-
-GitHub Private Vulnerability Reporting is **enabled**. Use the repository
-Security → Advisories → Report a vulnerability route for confidential security
-reports; ordinary feedback belongs in Issues. Notification delivery has not been
-tested. See [SECURITY.md](SECURITY.md). Public reports are sanitized summaries, not private
-source custody or raw execution evidence. The 50-file review scope is classified
-in [FILE_LIST.md](FILE_LIST.md).
+</details>

@@ -1,39 +1,43 @@
 # XCSOA SE12 — R01 与 R02
 
-两个可独立使用的研究方法 Skill：需求工程，以及工程协调与交接。
-无需安装玄武 AI，也不要求十二岗位串联。
+**制止 AI 在需求与协作中擅自丢弃否定约束（如“不得上传”）、把可商量的技术猜测（如“Redis 也许行”）当成硬指标，以及把共享设备争用混写成假依赖环或把未跑验证的草稿标成“已验证”。**
 
-**v0.1 Research Candidate · 首个公开预览已发布**
+`v0.1.0-rc.2`（Pre-release）· `METHOD_RESEARCH_CANDIDATE` · `MODEL_BEHAVIOR_NOT_RUN` · `CUSTOM_LICENSE / SOURCE_AVAILABLE / LEGAL_REVIEW_REQUIRED`  
+[English](README.md) · [快速开始](docs/QUICK_START.md) · [组合示例](docs/COMBINED_EXAMPLE.md) · [已知限制](docs/RESEARCH_STATUS.md#known-limitations) · [许可证](LICENSE) · [安全报告](SECURITY.md)
 
-已发布基线：[v0.1.0-rc.1](https://github.com/chenxuanwu107-cell/xcsoa-se12-r01-r02/releases/tag/v0.1.0-rc.1)。
-制品版本：`v0.1.0-rc.2`。许可人已于 2026-11-03 采用 v0.1.0 许可；
-按根 LICENSE 约定，在指定 rc.2 获准公开时对材料向将来生效。实际发布状态见
-[Releases](https://github.com/chenxuanwu107-cell/xcsoa-se12-r01-r02/releases)，采用本身不发布发行版。
+## 30 秒零依赖挂载（无需安装玄武 AI）
 
-**CUSTOM_LICENSE / SOURCE_AVAILABLE / LEGAL_REVIEW_REQUIRED**
+将所需完整 Skill 目录复制到宿主的 skills 目录（保持 `SKILL.md`、`references/`、`examples.md`、`tests/` 与根 `LICENSE` 声明完整）：
 
-[English](README.md) · [快速开始](docs/QUICK_START.md) ·
-[已知限制](docs/RESEARCH_STATUS.md#known-limitations) · [许可证](LICENSE) ·
-[示例](docs/COMBINED_EXAMPLE.md) · [路线图](ROADMAP.md) ·
-[普通反馈](https://github.com/chenxuanwu107-cell/xcsoa-se12-r01-r02/issues) · [安全报告](SECURITY.md)
+```bash
+git clone https://github.com/chenxuanwu107-cell/xcsoa-se12-r01-r02.git
+mkdir -p .agents/skills && cp -R xcsoa-se12-r01-r02/skills/r01-requirements xcsoa-se12-r01-r02/skills/r02-coordination .agents/skills/
+# Codex / Gemini / Cursor / Claude Code 按宿主规范放入 .agents/skills/、.cursor/skills/ 或 .claude/skills/
+```
 
-| Skill | 解决的问题 | 入口 |
+## 行为对比：不用 Skill vs. 使用 R01 + R02
+
+> 输入示例：*“本地离线工具必须用 SQLite，严禁上传客户数据；Redis 也许有帮助。两个互不依赖的测试套件共用一台独占设备，目前仅做规划。”*
+
+| 维度 | 不用 Skill（常见坏习惯） | 使用 R01 + R02（严格对应 [R01 SKILL.md](skills/r01-requirements/SKILL.md) 与 [R02 SKILL.md](skills/r02-coordination/SKILL.md)） |
+| --- | --- | --- |
+| **保留否定词与剥离方案** | 擅自推荐云数据库或遥测上报；把可商量的 `Redis` 锁死成必选项。 | **保留否定词、拆分硬约束与提议（R01 §1–§2）**：`离线 / SQLite / 严禁上传` 保持强制绑定，`Redis` 降格为可协商建议，未知保留期只阻断依赖决策。 |
+| **逻辑 DAG 与资源争用** | 把两个无关套件强行串联或画成循环依赖，或默认可同时执行。 | **拆分逻辑依赖与共享资源排队（R02 S2）**：保留两条独立逻辑任务与一条由既有资源 Owner 准入的串行队列，不虚构吞吐量或运行授权。 |
+| **可反驳验收与用途交接** | 用“响应延迟低”顶替“用户独立完成度”；把未跑过的草稿标成“已就绪/已验证”。 | **可反驳验收与用途化交接（R01 §4、R02 S3）**：代理指标不替代结果约束；执行标记为 `NOT_RUN`，仅在明确用于审阅时标 `FOR_REVIEW`。 |
+
+## 包含的两个独立 Skill
+
+| Skill | 解决的核心问题 | 入口 |
 |---|---|---|
-| R01 需求工程 | 保留原意和硬约束、有限澄清、可反驳验收意图 | [SKILL](skills/r01-requirements/SKILL.md) · [独立说明](skills/r01-requirements/README.md) |
-| R02 工程协调与交接 | 可消费计划、依赖与资源、用途化交接、按失败对象有界重开 | [SKILL](skills/r02-coordination/SKILL.md) · [独立说明](skills/r02-coordination/README.md) |
+| **R01 需求工程** | 保留原意、否定词和硬约束，有界澄清，构造可反驳的验收意图 | [SKILL.md](skills/r01-requirements/SKILL.md) · [独立说明](skills/r01-requirements/README.md) · [示例](skills/r01-requirements/examples.md) |
+| **R02 工程协调与交接** | 可消费工作计划，逻辑/资源/权限分离，用途化交接，按失败对象有界重开 | [SKILL.md](skills/r02-coordination/SKILL.md) · [独立说明](skills/r02-coordination/README.md) · [示例](skills/r02-coordination/examples.md) |
 
-普通明确任务使用短记录；只有当前决定确实需要时才展开参考。两个 Skill 可组合：
-R01 输出需求说明，R02 按实际接收者与用途组织计划。这里不提供调度器、执行平台、
-授权服务或模型，也不自动激活任何现役系统。
+两者可单独使用，也可组合（R01 输出有界需求说明，R02 消费并组织计划与交接）。普通明确任务保持短记录；不强制十二岗位串联，也不提供调度器、运行时、授权服务或模型。
 
-## 快速开始
+<details>
+<summary>快速提示词样例与发布/研究状态细节（v0.1.0-rc.2、兼容性与限制）</summary>
 
-已采用许可的适用发行及生效安排见根 LICENSE。以下供已获权审阅者，或许可对指定
-发行生效后的合格使用者参考：
-
-1. 阅读所选 Skill 的 `SKILL.md`，按需读取其内部参考。
-2. 提供原始需求、相关来源版本、受众、消费用途和已有动作权限。
-3. 请求最小充分输出，未运行的检查保留 NOT_RUN。
+### 最小提示词示例
 
 ```text
 使用 r02-coordination。两个互不依赖的测试任务共用一台设备。
@@ -41,70 +45,32 @@ R01 输出需求说明，R02 按实际接收者与用途组织计划。这里不
 当前只允许规划，不运行测试。
 ```
 
-Codex 可将所选完整 Skill 文件夹复制到项目 `.agents/skills/`。
-发现与调用方式由宿主决定，本包没有安装脚本，不修改宿主设置。独立副本仍适用
-根许可证与研究限制。[详细说明](docs/QUICK_START.md)。
+更多参见 [R01 示例](skills/r01-requirements/examples.md)、[R02 示例](skills/r02-coordination/examples.md) 与 [组合示例](docs/COMBINED_EXAMPLE.md)（均为合成预期演示，非真实客户记录或模型实测）。
 
-[R01 示例](skills/r01-requirements/examples.md)、[R02 示例](skills/r02-coordination/examples.md)
-与[组合示例](docs/COMBINED_EXAMPLE.md)均为合成预期演示，不是真实客户记录或模型实测。
+### 发布与质量状态
 
-## 研究与质量状态
+- **当前公开版本**：[v0.1.0-rc.2](https://github.com/chenxuanwu107-cell/xcsoa-se12-r01-r02/releases/tag/v0.1.0-rc.2) Pre-release（替代早期 [v0.1.0-rc.1](https://github.com/chenxuanwu107-cell/xcsoa-se12-r01-r02/releases/tag/v0.1.0-rc.1) 预览，实际状态见 [Releases](https://github.com/chenxuanwu107-cell/xcsoa-se12-r01-r02/releases)）。
+- **R01 W8**：`HUMAN_FREEZE_PENDING`；保留原始核心，W4 三项补丁未采用。
+- **R02 FR1**：`FROZEN_RESEARCH_CANDIDATE / NOT_ACTIVE`；保留五步核心。
+- **行为验证**：24 组公开 JSON 测试设计仍为 `MODEL_BEHAVIOR_NOT_RUN`；有限本地 Smoke 见 [检查报告](reports/check-results.json) 与 [最终发布审查](reports/FINAL_PUBLICATION_REVIEW.md)。不宣称任何 Benchmark 分数、通过率或生产资格。
+- **Codex Native Compatibility：UNVERIFIED**（原生初始化受阻，发现与显式调用均为 `NOT_RUN`，详见 [原生验收](NATIVE_ACCEPTANCE_REPORT.md) 与 [快速开始](docs/QUICK_START.md)）。
+- **SE12 公开进度**：R03 架构设计师已在 [xcsoa-se12-r03](https://github.com/chenxuanwu107-cell/xcsoa-se12-r03) 单独发布（`v0.1.0-rc.1`）；其余九个岗位（R04–R12）见 [路线图](ROADMAP.md)，R01/R02 始终可独立使用。
 
-- R01 W8 仍待 **Human Freeze**；原始核心保留，W4 三项补丁未采用。
-- R02 FR1 保持 **FROZEN_RESEARCH_CANDIDATE / NOT_ACTIVE**；五步核心不变。
-- **METHOD_RESEARCH_CANDIDATE / HUMAN_REVIEW_PENDING**；上游行为资格仍为 NOT_RUN，新发生的有限本地 Smoke 单独报告。
-- [静态检查](docs/TESTS.md)的实际结果见[检查报告](reports/check-results.json)。
+</details>
 
-公开发行不等于生产资格、真实效果验证、模型遵从或现役玄武 Skill 激活。
-没有 Benchmark 分数、通过率、用户数量或效果提升声明。
+## 许可证摘要
 
-## 许可证
+已采用 **XCSOA Individual & Independent Professional Use License v0.1.0**（由自然人 **yidewen / `chenxuanwu107-cell`** 于 2026-11-03 采用，自 `v0.1.0-rc.2` 获准公开发布起向将来生效；`v0.1.0-rc.1` 保留历史待采用声明）：
 
-已采用 `XCSOA Individual & Independent Professional Use License v0.1.0`：允许个人商业项目、
-独立开发者及自由职业者接企业付费订单并交付普通工作成果；企业可正常使用、修改、
-出售或许可合法成果。成果不得夹带 Skill 本体、其受保护内容的实质性复制或运行访问权。
-企业部署、员工代表企业运行、企业 API、组织集成及代理规避不在授权范围内。
+- **允许**：个人商业项目、独立开发者与自由职业者承接企业付费订单并交付普通工作成果（成果不得夹带 Skill 本体或运行访问权）。
+- **未另行书面授权则不涵盖**：员工代表雇主使用、企业内部运营部署、企业 API、托管集成与代理规避。
+- **Source-Available，非 OSI Open Source**：适用平台条款与法定例外继续有效；独立权属与律师审查尚未完成（`LEGAL_REVIEW_REQUIRED`）。
 
-本项目定位为 **Source-Available，不是 OSI Open Source**。企业可阅读公开资料，
-但不因此取得超出平台条款及法定例外的 Skill 商业运行权。当前 GitHub 条款另含平台及
-关联方 AI 权利，定制许可不能撤销；详见[法律审查](legal/REVIEW.md)。
+<details>
+<summary>法律文件、来源账本与 50 文件审计索引</summary>
 
-[根 LICENSE](LICENSE)为完整英文已采用文本；许可人为自然人本人，
-署名 **yidewen（GitHub: chenxuanwu107-cell）**，于 2026-11-03 明确采用。
-依据本人授权声明，不冒称独立权属裁决或律师认证；按正文指定发行与生效安排适用。
-[英文入口](legal/LICENSE-CANDIDATE.en.md)、
-[中文参考译文](legal/LICENSE-CANDIDATE.zh-CN.md)及[场景 FAQ](legal/FAQ.md)尚未经律师审核。
-MIT、Apache-2.0、CC BY-NC-SA、PolyForm Noncommercial 均不作为最终建议或已采用许可。
-实际权利归属及可执行性尚待核实。
+- **许可与法务**：[根 LICENSE](LICENSE) · [英文入口](legal/LICENSE-CANDIDATE.en.md) · [中文参考译文](legal/LICENSE-CANDIDATE.zh-CN.md) · [场景 FAQ](legal/FAQ.md) · [法律审查](legal/REVIEW.md) · [平台披露](legal/PLATFORM_PATHS.md)
+- **来源与维护**：[来源清单](provenance/SOURCE_LEDGER.json) · [适配映射](provenance/ADAPTATION.md) · [权利审计](legal/RIGHTS_AUDIT.md) · [50 文件边界](FILE_LIST.md) · [贡献规则](CONTRIBUTING.md) · [变更记录](CHANGELOG.md)
+- **自检与安全**：[静态检查](docs/TESTS.md) · 保密漏洞请走 GitHub Private Vulnerability Reporting（见 [SECURITY.md](SECURITY.md)），普通反馈请至 [Issues](https://github.com/chenxuanwu107-cell/xcsoa-se12-r01-r02/issues)。
 
-## 来源与维护
-
-[来源清单](provenance/SOURCE_LEDGER.json)、[适配映射](provenance/ADAPTATION.md)及
-[权利审计](legal/RIGHTS_AUDIT.md)记录范围。原始研究归档、论文书籍、第三方代码、
-私人聊天、凭据、数据库和未公开生产架构均未收录。
-
-[安全政策](SECURITY.md) · [贡献规则](CONTRIBUTING.md) · [变更记录](CHANGELOG.md)。
-rc.1 已公开；本地后续修订未推送，不修改既有 Release 或 Tag。
-
-## 本次发行政策与兼容性披露
-
-已采用文本整合 S2：合格个人可按同许可非商业分享 Skill 与修改版、提交有权贡献的
-内容，并通过个人项目和独立职业服务盈利。不增加企业运行或转售 Skill 的许可。
-授权仅限实际可授予的权利，并依根 LICENSE 的适用发行与生效安排实施。
-
-G1 全量 GitHub 已按明确批准完成 rc.1 首次公开，实际仓库为
-[chenxuanwu107-cell/xcsoa-se12-r01-r02](https://github.com/chenxuanwu107-cell/xcsoa-se12-r01-r02)。
-该发布批准没有采用许可证。后续修订仍待单独批准，定制企业限制不能撤回适用的平台授权；
-见[平台披露](legal/PLATFORM_PATHS.md)。
-
-**Codex Native Compatibility：UNVERIFIED。** 实际原生初始化受阻，发现与显式调用均
-NOT_RUN，见[原生验收](NATIVE_ACCEPTANCE_REPORT.md)和[安装说明](docs/QUICK_START.md)。
-历史有限本地模型 Smoke 单独记录，保留 R02 证据状态措辞问题，不构成一般行为资格。
-本研究候选公开不以 Native PASS 为前提；许可采用不替代具体发布批准。
-
-后续还有 R03-R12 十个岗位逐步研究、审查和发布；本仓库不包含或宣称其资格。
-见[路线图](ROADMAP.md)。普通 R01/R02 使用不要求安装十二岗位体系。
-
-GitHub 私密漏洞报告已启用；保密安全问题使用 Security → Advisories → Report a vulnerability，
-普通反馈使用 Issues。通知送达尚未测试，见 [SECURITY.md](SECURITY.md)。公开 reports 仅为净化摘要，
-原始证据与私有审计保管记录不在发行目录；50 文件分类见 [FILE_LIST.md](FILE_LIST.md)。
+</details>
