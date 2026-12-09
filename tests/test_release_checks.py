@@ -27,6 +27,18 @@ class ReleaseCheckerControls(unittest.TestCase):
         self.assertEqual(checker.scan_text("fixture",
             "git@github.com:chenxuanwu107-cell/xcsoa-se12-r01-r02.git"), [])
 
+    def test_github_noreply_identity_allowlist_and_private_email_blocks(self):
+        self.assertEqual(checker.scan_text("fixture",
+            "yidewen <227710604+chenxuanwu107-cell@users.noreply.github.com>"), [])
+        for bad in (
+            "alice" + "@" + "gmail.com",
+            "bob" + "@" + "company.com",
+            "user" + "@" + "evil-users.noreply.github.com",
+            "user" + "@" + "sub.users.noreply.github.com",
+            "user" + "@" + "users.noreply.github.com.evil.com",
+        ):
+            self.assertIn("private_email", [f["rule"] for f in checker.scan_text("fixture", bad)])
+
     def test_missing_and_escaping_links(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)

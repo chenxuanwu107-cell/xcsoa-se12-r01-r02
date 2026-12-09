@@ -21,7 +21,7 @@ PATTERNS = {
     "bearer_value": re.compile(r"(?i)Bearer\s+[A-Za-z0-9._~-]{16,}"),
     "credential_assignment": re.compile(r"(?i)\b(?:api[_-]?key|access[_-]?token|password|secret)\s*[=:]\s*[\"']?[A-Za-z0-9_+/=-]{16,}"),
     "private_platform_id": re.compile(r"\b(?:ou_|oc_|cli_|libfile_)[A-Za-z0-9]{12,}\b"),
-    "private_email": re.compile(r"\b(?!git@github\.com:)[A-Za-z0-9._%+-]+@(?!(?:[A-Za-z0-9.-]+\.)?(?:example|invalid)(?:\.[a-z]+)?\b)[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b"),
+    "private_email": re.compile(r"\b(?!git@github\.com:)(?![0-9A-Za-z._+-]+@users\.noreply\.github\.com(?![A-Za-z0-9-]|\.[A-Za-z0-9.-]))[A-Za-z0-9._%+-]+@(?!(?:[A-Za-z0-9.-]+\.)?(?:example|invalid)(?:\.[a-z]+)?\b)[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b"),
 }
 LINK = re.compile(r"!?\[[^\]\n]+\]\(([^\s)]+)(?:\s+\"[^\"]*\")?\)")
 
